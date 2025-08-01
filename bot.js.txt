@@ -1,0 +1,16 @@
+const mineflayer = require('mineflayer');
+
+const bot = mineflayer.createBot({
+  host: 'eyadcr7820.aternos.me',
+  port: 64620,
+  username: 'AFK_Bot123',
+  version: '1.20.1'
+});
+
+bot.on('spawn', () => {
+  console.log('دخل السيرفر!');
+  setInterval(() => {
+    bot.setControlState('jump', true);
+    setTimeout(() => bot.setControlState('jump', false), 500);
+  }, 10000);
+});
